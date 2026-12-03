@@ -6,6 +6,8 @@
 !app/**
 !migrations/
 !migrations/**
+!challenge_migrations/
+!challenge_migrations/**
 !evals/
 !evals/**
 **/__pycache__/

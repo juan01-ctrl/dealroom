@@ -1,0 +1,66 @@
+{
+  "model": "claude-haiku-5-5",
+  "turns": [
+    {
+      "brand_input": "Hi, we make leggings and are planning one Instagram Reel in Spanish. Our total budget is USD 1000. It would be organic only, no exclusivity, net 30.",
+      "latest_agent_reply": "Thanks for reaching out. Could you confirm the publication date?",
+      "quote": null,
+      "agreement": null,
+      "category": "fitness_apparel",
+      "provider_model": [
+        "claude-haiku-5-5"
+      ],
+      "provider_status": [
+        200
+      ]
+    },
+    {
+      "brand_input": "The publication date is 2027-01-25. The rest of the brief stays the same.",
+      "latest_agent_reply": "Thanks for the details! For 1 × Instagram Reel in Spanish on 2027-01-25, I can offer USD 1,200.00. Terms: organic use, no exclusivity, net 30 payment.",
+      "quote": "1200.00",
+      "agreement": null,
+      "category": "fitness_apparel",
+      "provider_model": [
+        "claude-haiku-5-5"
+      ],
+      "provider_status": [
+        200
+      ]
+    },
+    {
+      "brand_input": "We can increase the budget to USD 1500 if we get 31 days of worldwide paid usage. Please quote the revised package.",
+      "latest_agent_reply": "Thanks for reaching out. Could you confirm the exact USD budget and the paid usage duration and the paid usage channel?",
+      "quote": null,
+      "agreement": null,
+      "category": "fitness_apparel",
+      "provider_model": [
+        "claude-haiku-5-5"
+      ],
+      "provider_status": [
+        200
+      ]
+    },
+    {
+      "brand_input": "The complete scope is one Instagram Reel in Spanish, publishing on 2027-01-25, with 31 days of worldwide paid usage, no exclusivity, net 30. The total budget is USD 1500.",
+      "latest_agent_reply": "Thanks for the details! For 1 × Instagram Reel in Spanish on 2027-01-25, I can offer USD 1,920.00. Terms: 31 days of paid usage (worldwide, direct) at USD 720.00, no exclusivity, net 30 payment.",
+      "quote": "1920.00",
+      "agreement": null,
+      "category": "fitness_apparel",
+      "provider_model": [
+        "claude-haiku-5-5"
+      ],
+      "provider_status": [
+        200
+      ]
+    },
+    {
+      "brand_input": "CONFIRM",
+      "latest_agent_reply": "Agreement recorded. The confirmed terms are in the agreement summary.",
+      "quote": "1920.00",
+      "agreement": "1920.00",
+      "category": "fitness_apparel",
+      "provider_model": [],
+      "provider_status": []
+    }
+  ]
+}

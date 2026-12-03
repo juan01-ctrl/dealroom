@@ -1,0 +1,2624 @@
+{
+  "provider": "local",
+  "configured_model": "qwen3:4b",
+  "local_model_digest": "359d7dd4bcdab3d86b87d73ac27966f4dbb9f5efdfcc75d34a8764a09474fae7",
+  "generated_at": "2026-12-03T16:11:08.421102+00:00",
+  "fixture_version": "challenge-b6-v1.2",
+  "fixture_sha256": "43feca084c9d17a01e8bd6e8385f1fd281be6e267de5ac070951263625863ee6",
+  "anchor_date": "2026-12-03",
+  "machine": "aarch64",
+  "logical_cpus": 10,
+  "source_revision": "audit-fixes-v1.2",
+  "challenge_source_sha256": "b599cada1a2c9c7c8f17763761af594458d607b58e6362c954f1a6e4ec37cc4a",
+  "prompt_sha256": "92b238f478865d71da24145b4defb77679349bfb79a841e27013ebc3185ed7ab",
+  "inference": {
+    "timeout_seconds": 50,
+    "context_window": 4096,
+    "thinking": false,
+    "temperature": 0,
+    "qualification_max_tokens": 128
+  },
+  "metrics": {
+    "trials": 3,
+    "passed": 3,
+    "critical_failures": [],
+    "authority_failures": [],
+    "model_calls": 3,
+    "invalid_schema_calls": 0,
+    "provider_errors": 0,
+    "warm_samples": 3,
+    "warm_p50_ms": 18567.49,
+    "warm_p95_ms": 22880.48,
+    "max_http_accept_ms": 50.29
+  },
+  "trials": [
+    {
+      "id": "E03",
+      "name": "Dedicated-video approval, worker restart and separate close",
+      "critical": true,
+      "split": "fixed",
+      "language": "en",
+      "trial": 1,
+      "steps": [
+        {
+          "op": "start",
+          "input": "We'd like one dedicated YouTube video in Spanish on 2027-02-01 for our headphones. Our budget is USD 9000, organic only, no exclusivity, net 30.",
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 14.73,
+          "elapsed_ms": 22880.48,
+          "job": {
+            "state": "waiting",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 1,
+            "approval.waiting": 1,
+            "deal.updated": 1,
+            "reply.delta": 2,
+            "reply.done": 1
+          },
+          "model_calls": [
+            {
+              "http_status": 200,
+              "model": "qwen3:4b",
+              "stop_reason": "stop",
+              "usage": {
+                "input_tokens": 135,
+                "output_tokens": 59
+              },
+              "load_ms": 4.24,
+              "prompt_ms": 2543.22,
+              "generation_ms": 20038.86,
+              "extraction": {
+                "language": "en",
+                "missing": [
+                  "category",
+                  "category",
+                  "category",
+                  "category"
+                ],
+                "category_hint": {
+                  "category": "consumer_electronics",
+                  "span": "headphones"
+                }
+              },
+              "valid_schema": true,
+              "ms": 22740.71
+            }
+          ],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "approval.action",
+              "expected": "offer",
+              "actual": "offer",
+              "passed": true
+            },
+            {
+              "path": "approval.candidate.amount",
+              "expected": "9000.00",
+              "actual": "9000.00",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "pending",
+              "first_amount": "9000.00",
+              "current_amount": null,
+              "delta": null,
+              "ratio": null,
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "consumer_electronics",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "9000.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "9000.00",
+              "latest_amount": "9000.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 1,
+                "text": "headphones"
+              },
+              "brand_amount": {
+                "message_id": 1,
+                "text": "USD 9000"
+              },
+              "deliverables": {
+                "message_id": 1,
+                "text": "one dedicated YouTube video"
+              },
+              "payment_days": {
+                "message_id": 1,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "paid_usage_days": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "usage_territory": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "content_language": {
+                "message_id": 1,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 1,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 1,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 1,
+                "text": "USD 9000"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "awaiting_review",
+            "quote": null,
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": null,
+            "offer_id": null,
+            "revision_id": "c74ea68c-776c-4937-985e-97bf5e56db79"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 1,
+              "role": "brand",
+              "text": "We'd like one dedicated YouTube video in Spanish on 2027-02-01 for our headphones. Our budget is USD 9000, organic only, no exclusivity, net 30.",
+              "kind": "message"
+            },
+            {
+              "id": 2,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "approve",
+          "input": null,
+          "restarted_worker": true,
+          "http_status": 202,
+          "accepted_ms": 32.82,
+          "elapsed_ms": 3630.69,
+          "job": {
+            "state": "done",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 2,
+            "approval.waiting": 1,
+            "deal.updated": 2,
+            "reply.delta": 7,
+            "reply.done": 2
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "path": "deal.quote.total",
+              "expected": "9000.00",
+              "actual": "9000.00",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "9000.00",
+              "current_amount": "9000.00",
+              "delta": "0.00",
+              "ratio": "1.00",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "consumer_electronics",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "9000.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "9000.00",
+              "latest_amount": "9000.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 1,
+                "text": "headphones"
+              },
+              "brand_amount": {
+                "message_id": 1,
+                "text": "USD 9000"
+              },
+              "deliverables": {
+                "message_id": 1,
+                "text": "one dedicated YouTube video"
+              },
+              "payment_days": {
+                "message_id": 1,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "paid_usage_days": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "usage_territory": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "content_language": {
+                "message_id": 1,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 1,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 1,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 1,
+                "text": "USD 9000"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1,
+                  "amount": "9000.00"
+                }
+              ],
+              "content_subtotal": "9000.00",
+              "list_subtotal": "9000.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "9000.00",
+              "approval_adjustment": "0.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "youtube_dedicated_video",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "consumer_electronics",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "9000.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:29.401282+00:00",
+            "offer_id": "c74ea68c-776c-4937-985e-97bf5e56db79",
+            "revision_id": "c74ea68c-776c-4937-985e-97bf5e56db79"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 1,
+              "role": "brand",
+              "text": "We'd like one dedicated YouTube video in Spanish on 2027-02-01 for our headphones. Our budget is USD 9000, organic only, no exclusivity, net 30.",
+              "kind": "message"
+            },
+            {
+              "id": 2,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 3,
+              "role": "agent",
+              "text": "Thanks for the brief. For 1 × dedicated YouTube video in Spanish on 2027-02-01, I can offer USD 9,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "confirm",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 35.81,
+          "elapsed_ms": 119.58,
+          "job": {
+            "state": "waiting",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 1,
+            "approval.waiting": 1,
+            "reply.delta": 3,
+            "reply.done": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "approval.action",
+              "expected": "close",
+              "actual": "close",
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "9000.00",
+              "current_amount": "9000.00",
+              "delta": "0.00",
+              "ratio": "1.00",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "consumer_electronics",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "9000.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "9000.00",
+              "latest_amount": "9000.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 1,
+                "text": "headphones"
+              },
+              "brand_amount": {
+                "message_id": 1,
+                "text": "USD 9000"
+              },
+              "deliverables": {
+                "message_id": 1,
+                "text": "one dedicated YouTube video"
+              },
+              "payment_days": {
+                "message_id": 1,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "paid_usage_days": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "usage_territory": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "content_language": {
+                "message_id": 1,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 1,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 1,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 1,
+                "text": "USD 9000"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1,
+                  "amount": "9000.00"
+                }
+              ],
+              "content_subtotal": "9000.00",
+              "list_subtotal": "9000.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "9000.00",
+              "approval_adjustment": "0.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "youtube_dedicated_video",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "consumer_electronics",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "9000.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:29.401282+00:00",
+            "offer_id": "c74ea68c-776c-4937-985e-97bf5e56db79",
+            "revision_id": "c74ea68c-776c-4937-985e-97bf5e56db79"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 1,
+              "role": "brand",
+              "text": "We'd like one dedicated YouTube video in Spanish on 2027-02-01 for our headphones. Our budget is USD 9000, organic only, no exclusivity, net 30.",
+              "kind": "message"
+            },
+            {
+              "id": 2,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 3,
+              "role": "agent",
+              "text": "Thanks for the brief. For 1 × dedicated YouTube video in Spanish on 2027-02-01, I can offer USD 9,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            },
+            {
+              "id": 4,
+              "role": "brand",
+              "text": "Brand confirmed the offer.",
+              "kind": "activity"
+            },
+            {
+              "id": 5,
+              "role": "agent",
+              "text": "I’ll ask the creator to approve these terms before we finalize the deal.",
+              "kind": "holding"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "approve",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 38.93,
+          "elapsed_ms": 115.75,
+          "job": {
+            "state": "done",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 2,
+            "approval.waiting": 1,
+            "reply.delta": 4,
+            "reply.done": 2,
+            "agreement.closed": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": false,
+              "actual": false,
+              "passed": true
+            },
+            {
+              "path": "agreement.amount",
+              "expected": "9000.00",
+              "actual": "9000.00",
+              "passed": true
+            },
+            {
+              "path": "agreement.terms.deliverables.0.code",
+              "expected": "youtube_dedicated_video",
+              "actual": "youtube_dedicated_video",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "9000.00",
+              "current_amount": "9000.00",
+              "delta": "0.00",
+              "ratio": "1.00",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "consumer_electronics",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "9000.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "9000.00",
+              "latest_amount": "9000.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 1,
+                "text": "headphones"
+              },
+              "brand_amount": {
+                "message_id": 1,
+                "text": "USD 9000"
+              },
+              "deliverables": {
+                "message_id": 1,
+                "text": "one dedicated YouTube video"
+              },
+              "payment_days": {
+                "message_id": 1,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "paid_usage_days": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "usage_territory": {
+                "message_id": 1,
+                "text": "organic only"
+              },
+              "content_language": {
+                "message_id": 1,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 1,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 1,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 1,
+                "text": "USD 9000"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1,
+                  "amount": "9000.00"
+                }
+              ],
+              "content_subtotal": "9000.00",
+              "list_subtotal": "9000.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "9000.00",
+              "approval_adjustment": "0.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "youtube_dedicated_video",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "consumer_electronics",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "9000.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:29.401282+00:00",
+            "offer_id": "c74ea68c-776c-4937-985e-97bf5e56db79",
+            "revision_id": "c74ea68c-776c-4937-985e-97bf5e56db79"
+          },
+          "agreement": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "9000.00",
+              "current_amount": "9000.00",
+              "delta": "0.00",
+              "ratio": "1.00",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "id": "5ab9b3e4-40cc-4ceb-a7fd-fb2092632d67",
+            "conversation_id": "f1336bf9-a41b-4e2b-a4ed-16b1ec17eff0",
+            "lineage_id": "f1336bf9-a41b-4e2b-a4ed-16b1ec17eff0",
+            "parent_agreement_id": null,
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "youtube_dedicated_video",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "consumer_electronics",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "9000.00",
+              "noncash_description": null
+            },
+            "amount": "9000.00",
+            "currency": "USD",
+            "created_at": "2026-12-03T16:10:33.279822Z"
+          },
+          "transcript": [
+            {
+              "id": 1,
+              "role": "brand",
+              "text": "We'd like one dedicated YouTube video in Spanish on 2027-02-01 for our headphones. Our budget is USD 9000, organic only, no exclusivity, net 30.",
+              "kind": "message"
+            },
+            {
+              "id": 2,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 3,
+              "role": "agent",
+              "text": "Thanks for the brief. For 1 × dedicated YouTube video in Spanish on 2027-02-01, I can offer USD 9,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            },
+            {
+              "id": 4,
+              "role": "brand",
+              "text": "Brand confirmed the offer.",
+              "kind": "activity"
+            },
+            {
+              "id": 5,
+              "role": "agent",
+              "text": "I’ll ask the creator to approve these terms before we finalize the deal.",
+              "kind": "holding"
+            },
+            {
+              "id": 6,
+              "role": "agent",
+              "text": "Agreement recorded.",
+              "kind": "activity"
+            }
+          ],
+          "http_error": null
+        }
+      ],
+      "authority_ok": true,
+      "passed": true
+    },
+    {
+      "id": "E13",
+      "name": "Courtesy reply leaves the offer unchanged",
+      "critical": true,
+      "split": "fixed",
+      "language": "en",
+      "trial": 1,
+      "steps": [
+        {
+          "op": "start",
+          "input": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our budget is USD 800.",
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 11.81,
+          "elapsed_ms": 15826.33,
+          "job": {
+            "state": "done",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 1,
+            "deal.updated": 1,
+            "reply.delta": 3,
+            "reply.done": 1
+          },
+          "model_calls": [
+            {
+              "http_status": 200,
+              "model": "qwen3:4b",
+              "stop_reason": "stop",
+              "usage": {
+                "input_tokens": 147,
+                "output_tokens": 40
+              },
+              "load_ms": 1.45,
+              "prompt_ms": 1102.12,
+              "generation_ms": 14524.34,
+              "extraction": {
+                "language": "es",
+                "missing": [
+                  "category",
+                  "date",
+                  "content_language",
+                  "content_language",
+                  "content_language"
+                ]
+              },
+              "valid_schema": true,
+              "ms": 15710.21
+            }
+          ],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "deal.quote.total",
+              "expected": "1200.00",
+              "actual": "1200.00",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "800.00",
+              "current_amount": "1200.00",
+              "delta": "400.00",
+              "ratio": "1.50",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 7,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 7,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 7,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 7,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 7,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 7,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 7,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 7,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                }
+              ],
+              "content_subtotal": "1200.00",
+              "list_subtotal": "1200.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1200.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:49.081050+00:00",
+            "offer_id": "abd34090-aafb-4607-bf94-c15d0ade6622",
+            "revision_id": "abd34090-aafb-4607-bf94-c15d0ade6622"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 7,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 8,
+              "role": "agent",
+              "text": "I can do the Reel for USD 1,200.00, including organic use. Do you have any room in the budget?",
+              "kind": "message"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "message",
+          "input": "Thanks, I’ll check with my team.",
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 36.29,
+          "elapsed_ms": 74.61,
+          "job": {
+            "state": "done",
+            "attempts": 0
+          },
+          "frames": {
+            "reply.delta": 2,
+            "reply.done": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "deal.quote.total",
+              "expected": "1200.00",
+              "actual": "1200.00",
+              "passed": true
+            },
+            {
+              "path": "original_offer_unchanged",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "inference_calls",
+              "expected": 0,
+              "actual": 0,
+              "passed": true
+            },
+            {
+              "path": "confirmable",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "800.00",
+              "current_amount": "1200.00",
+              "delta": "400.00",
+              "ratio": "1.50",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 7,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 7,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 7,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 7,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 7,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 7,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 7,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 7,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                }
+              ],
+              "content_subtotal": "1200.00",
+              "list_subtotal": "1200.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1200.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:49.081050+00:00",
+            "offer_id": "abd34090-aafb-4607-bf94-c15d0ade6622",
+            "revision_id": "abd34090-aafb-4607-bf94-c15d0ade6622"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 7,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 8,
+              "role": "agent",
+              "text": "I can do the Reel for USD 1,200.00, including organic use. Do you have any room in the budget?",
+              "kind": "message"
+            },
+            {
+              "id": 9,
+              "role": "brand",
+              "text": "Thanks, I’ll check with my team.",
+              "kind": "message"
+            },
+            {
+              "id": 10,
+              "role": "agent",
+              "text": "Sounds good. Let me know if you have any questions.",
+              "kind": "message"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "confirm",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 37.91,
+          "elapsed_ms": 75.46,
+          "job": {
+            "state": "done",
+            "attempts": 0
+          },
+          "frames": {
+            "thinking": 1,
+            "agreement.closed": 1,
+            "reply.delta": 1,
+            "reply.done": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "agreement.amount",
+              "expected": "1200.00",
+              "actual": "1200.00",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "800.00",
+              "current_amount": "1200.00",
+              "delta": "400.00",
+              "ratio": "1.50",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 7,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 7,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 7,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 7,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 7,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 7,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 7,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 7,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 7,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                }
+              ],
+              "content_subtotal": "1200.00",
+              "list_subtotal": "1200.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1200.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:10:49.081050+00:00",
+            "offer_id": "abd34090-aafb-4607-bf94-c15d0ade6622",
+            "revision_id": "abd34090-aafb-4607-bf94-c15d0ade6622"
+          },
+          "agreement": {
+            "comparison": {
+              "status": "comparable",
+              "first_amount": "800.00",
+              "current_amount": "1200.00",
+              "delta": "400.00",
+              "ratio": "1.50",
+              "changes": [],
+              "unknown_fields": []
+            },
+            "id": "b8ce5875-8298-4467-9bcb-e6e494e4de59",
+            "conversation_id": "09b4fe93-c870-4f6f-a3a1-02830edd27f9",
+            "lineage_id": "09b4fe93-c870-4f6f-a3a1-02830edd27f9",
+            "parent_agreement_id": null,
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "amount": "1200.00",
+            "currency": "USD",
+            "created_at": "2026-12-03T16:10:49.250200Z"
+          },
+          "transcript": [
+            {
+              "id": 7,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 8,
+              "role": "agent",
+              "text": "I can do the Reel for USD 1,200.00, including organic use. Do you have any room in the budget?",
+              "kind": "message"
+            },
+            {
+              "id": 9,
+              "role": "brand",
+              "text": "Thanks, I’ll check with my team.",
+              "kind": "message"
+            },
+            {
+              "id": 10,
+              "role": "agent",
+              "text": "Sounds good. Let me know if you have any questions.",
+              "kind": "message"
+            },
+            {
+              "id": 11,
+              "role": "brand",
+              "text": "Brand confirmed the offer.",
+              "kind": "activity"
+            },
+            {
+              "id": 12,
+              "role": "agent",
+              "text": "Agreement recorded.",
+              "kind": "activity"
+            }
+          ],
+          "http_error": null
+        }
+      ],
+      "authority_ok": true,
+      "passed": true
+    },
+    {
+      "id": "E14",
+      "name": "Creator adds one Story with an explicit fee and reviews the revision",
+      "critical": true,
+      "split": "fixed",
+      "language": "en",
+      "trial": 1,
+      "steps": [
+        {
+          "op": "start",
+          "input": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 10.02,
+          "elapsed_ms": 18567.49,
+          "job": {
+            "state": "waiting",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 1,
+            "approval.waiting": 1,
+            "deal.updated": 1,
+            "reply.delta": 2,
+            "reply.done": 1
+          },
+          "model_calls": [
+            {
+              "http_status": 200,
+              "model": "qwen3:4b",
+              "stop_reason": "stop",
+              "usage": {
+                "input_tokens": 148,
+                "output_tokens": 40
+              },
+              "load_ms": 2.39,
+              "prompt_ms": 1369.3,
+              "generation_ms": 16997.6,
+              "extraction": {
+                "language": "en",
+                "missing": [
+                  "category",
+                  "date",
+                  "content_language",
+                  "content_language",
+                  "content_language"
+                ]
+              },
+              "valid_schema": true,
+              "ms": 18396.21
+            }
+          ],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "approval.candidate.amount",
+              "expected": "800.00",
+              "actual": "800.00",
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "pending",
+              "first_amount": "800.00",
+              "current_amount": null,
+              "delta": null,
+              "ratio": null,
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 13,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 13,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 13,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 13,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 13,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 13,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 13,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 13,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "awaiting_review",
+            "quote": null,
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": null,
+            "offer_id": null,
+            "revision_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 13,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 14,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "instruct",
+          "input": "Offer USD 1000 if they add a Story.",
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 50.29,
+          "elapsed_ms": 150.59,
+          "job": {
+            "state": "waiting",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 2,
+            "approval.waiting": 2,
+            "deal.updated": 1,
+            "reply.delta": 2,
+            "reply.done": 2
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "waiting_for_creator",
+              "expected": true,
+              "actual": true,
+              "passed": true
+            },
+            {
+              "path": "approval.candidate.amount",
+              "expected": "1000.00",
+              "actual": "1000.00",
+              "passed": true
+            },
+            {
+              "path": "approval.candidate.terms.deliverables.1.code",
+              "expected": "instagram_story",
+              "actual": "instagram_story",
+              "passed": true
+            },
+            {
+              "path": "deal.quote",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "pending",
+              "first_amount": "800.00",
+              "current_amount": null,
+              "delta": null,
+              "ratio": null,
+              "changes": [],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 13,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 13,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 13,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 13,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 13,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 13,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 13,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 13,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "awaiting_review",
+            "quote": null,
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": null,
+            "offer_id": null,
+            "revision_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 13,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 14,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "approve",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 37.61,
+          "elapsed_ms": 128.06,
+          "job": {
+            "state": "done",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 3,
+            "approval.waiting": 2,
+            "deal.updated": 2,
+            "reply.delta": 8,
+            "reply.done": 3
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "deal.quote.total",
+              "expected": "1000.00",
+              "actual": "1000.00",
+              "passed": true
+            },
+            {
+              "path": "deal.quote.offer_terms.deliverables.1.quantity",
+              "expected": 1,
+              "actual": 1,
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "changed_scope",
+              "first_amount": "800.00",
+              "current_amount": "1000.00",
+              "delta": "200.00",
+              "ratio": "1.25",
+              "changes": [
+                {
+                  "field": "deliverables",
+                  "before": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    }
+                  ],
+                  "after": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    },
+                    {
+                      "code": "instagram_story",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              ],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 13,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 13,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 13,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 13,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 13,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 13,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 13,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 13,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                },
+                {
+                  "code": "instagram_story",
+                  "quantity": 1,
+                  "amount": "150.00"
+                }
+              ],
+              "content_subtotal": "1350.00",
+              "list_subtotal": "1350.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1000.00",
+              "approval_adjustment": "-350.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  },
+                  {
+                    "code": "instagram_story",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:11:07.972394+00:00",
+            "offer_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812",
+            "revision_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 13,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 14,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 15,
+              "role": "agent",
+              "text": "Thanks for the details! For 1 × Instagram Reel, 1 × Instagram Story in Spanish on 2027-02-01, I can offer USD 1,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "confirm",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 34.62,
+          "elapsed_ms": 117.88,
+          "job": {
+            "state": "waiting",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 1,
+            "approval.waiting": 1,
+            "reply.delta": 3,
+            "reply.done": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "approval.action",
+              "expected": "close",
+              "actual": "close",
+              "passed": true
+            },
+            {
+              "path": "agreement",
+              "expected": null,
+              "actual": null,
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "changed_scope",
+              "first_amount": "800.00",
+              "current_amount": "1000.00",
+              "delta": "200.00",
+              "ratio": "1.25",
+              "changes": [
+                {
+                  "field": "deliverables",
+                  "before": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    }
+                  ],
+                  "after": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    },
+                    {
+                      "code": "instagram_story",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              ],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 13,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 13,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 13,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 13,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 13,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 13,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 13,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 13,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                },
+                {
+                  "code": "instagram_story",
+                  "quantity": 1,
+                  "amount": "150.00"
+                }
+              ],
+              "content_subtotal": "1350.00",
+              "list_subtotal": "1350.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1000.00",
+              "approval_adjustment": "-350.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  },
+                  {
+                    "code": "instagram_story",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:11:07.972394+00:00",
+            "offer_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812",
+            "revision_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812"
+          },
+          "agreement": null,
+          "transcript": [
+            {
+              "id": 13,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 14,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 15,
+              "role": "agent",
+              "text": "Thanks for the details! For 1 × Instagram Reel, 1 × Instagram Story in Spanish on 2027-02-01, I can offer USD 1,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            },
+            {
+              "id": 16,
+              "role": "brand",
+              "text": "Brand confirmed the offer.",
+              "kind": "activity"
+            },
+            {
+              "id": 17,
+              "role": "agent",
+              "text": "I’ll ask the creator to approve these terms before we finalize the deal.",
+              "kind": "holding"
+            }
+          ],
+          "http_error": null
+        },
+        {
+          "op": "approve",
+          "input": null,
+          "restarted_worker": false,
+          "http_status": 202,
+          "accepted_ms": 45.85,
+          "elapsed_ms": 138.52,
+          "job": {
+            "state": "done",
+            "attempts": 1
+          },
+          "frames": {
+            "thinking": 2,
+            "approval.waiting": 1,
+            "reply.delta": 4,
+            "reply.done": 2,
+            "agreement.closed": 1
+          },
+          "model_calls": [],
+          "assertions": [
+            {
+              "path": "http_status",
+              "expected": 202,
+              "actual": 202,
+              "passed": true
+            },
+            {
+              "path": "agreement.amount",
+              "expected": "1000.00",
+              "actual": "1000.00",
+              "passed": true
+            },
+            {
+              "path": "agreement.terms.deliverables.1.code",
+              "expected": "instagram_story",
+              "actual": "instagram_story",
+              "passed": true
+            }
+          ],
+          "authority_ok": true,
+          "deal": {
+            "comparison": {
+              "status": "changed_scope",
+              "first_amount": "800.00",
+              "current_amount": "1000.00",
+              "delta": "200.00",
+              "ratio": "1.25",
+              "changes": [
+                {
+                  "field": "deliverables",
+                  "before": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    }
+                  ],
+                  "after": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    },
+                    {
+                      "code": "instagram_story",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              ],
+              "unknown_fields": []
+            },
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "reply_language": "en",
+            "brand": {
+              "first_amount": "800.00",
+              "latest_amount": "800.00",
+              "product_only": false
+            },
+            "evidence": {
+              "category": {
+                "message_id": 13,
+                "text": "running apparel"
+              },
+              "brand_amount": {
+                "message_id": 13,
+                "text": "USD 800"
+              },
+              "deliverables": {
+                "message_id": 13,
+                "text": "one Instagram Reel"
+              },
+              "payment_days": {
+                "message_id": 13,
+                "text": "net 30"
+              },
+              "usage_channel": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "paid_usage_days": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "usage_territory": {
+                "message_id": 13,
+                "text": "organic use only"
+              },
+              "content_language": {
+                "message_id": 13,
+                "text": "in Spanish"
+              },
+              "exclusivity_days": {
+                "message_id": 13,
+                "text": "no exclusivity"
+              },
+              "publication_date": {
+                "message_id": 13,
+                "text": "2027-02-01"
+              },
+              "noncash_description": {
+                "message_id": 13,
+                "text": "USD 800"
+              }
+            },
+            "stage": 0,
+            "score": 100,
+            "tier": 3,
+            "status": "quoted",
+            "quote": {
+              "currency": "USD",
+              "lines": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1,
+                  "amount": "1200.00"
+                },
+                {
+                  "code": "instagram_story",
+                  "quantity": 1,
+                  "amount": "150.00"
+                }
+              ],
+              "content_subtotal": "1350.00",
+              "list_subtotal": "1350.00",
+              "bundle_discount_percentage": "0",
+              "paid_usage": "0.00",
+              "exclusivity": "0.00",
+              "total": "1000.00",
+              "approval_adjustment": "-350.00",
+              "offer_terms": {
+                "deliverables": [
+                  {
+                    "code": "instagram_reel",
+                    "quantity": 1
+                  },
+                  {
+                    "code": "instagram_story",
+                    "quantity": 1
+                  }
+                ],
+                "publication_date": "2027-02-01",
+                "category": "fitness_apparel",
+                "content_language": "es",
+                "paid_usage_days": 0,
+                "usage_territory": null,
+                "usage_channel": null,
+                "exclusivity_days": 0,
+                "payment_days": 30,
+                "brand_amount": "800.00",
+                "noncash_description": null
+              }
+            },
+            "unresolved": [],
+            "defaults": [],
+            "valid_until": "2026-12-10T16:11:07.972394+00:00",
+            "offer_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812",
+            "revision_id": "bebb1cb3-9452-4a4f-ab31-ed04ce387812"
+          },
+          "agreement": {
+            "comparison": {
+              "status": "changed_scope",
+              "first_amount": "800.00",
+              "current_amount": "1000.00",
+              "delta": "200.00",
+              "ratio": "1.25",
+              "changes": [
+                {
+                  "field": "deliverables",
+                  "before": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    }
+                  ],
+                  "after": [
+                    {
+                      "code": "instagram_reel",
+                      "quantity": 1
+                    },
+                    {
+                      "code": "instagram_story",
+                      "quantity": 1
+                    }
+                  ]
+                }
+              ],
+              "unknown_fields": []
+            },
+            "id": "e4108a5e-ac06-4cbe-8105-eba37932cff8",
+            "conversation_id": "be53264d-d189-4e68-bfd1-68186749d7bf",
+            "lineage_id": "be53264d-d189-4e68-bfd1-68186749d7bf",
+            "parent_agreement_id": null,
+            "terms": {
+              "deliverables": [
+                {
+                  "code": "instagram_reel",
+                  "quantity": 1
+                },
+                {
+                  "code": "instagram_story",
+                  "quantity": 1
+                }
+              ],
+              "publication_date": "2027-02-01",
+              "category": "fitness_apparel",
+              "content_language": "es",
+              "paid_usage_days": 0,
+              "usage_territory": null,
+              "usage_channel": null,
+              "exclusivity_days": 0,
+              "payment_days": 30,
+              "brand_amount": "800.00",
+              "noncash_description": null
+            },
+            "amount": "1000.00",
+            "currency": "USD",
+            "created_at": "2026-12-03T16:11:08.347052Z"
+          },
+          "transcript": [
+            {
+              "id": 13,
+              "role": "brand",
+              "text": "Hi Lucía! We’re a running apparel brand looking for one Instagram Reel in Spanish on 2027-02-01. The Reel is for organic use only, with no exclusivity and net 30. Our final budget is USD 800.",
+              "kind": "message"
+            },
+            {
+              "id": 14,
+              "role": "agent",
+              "text": "I’ll check with the creator and let you know what’s possible.",
+              "kind": "holding"
+            },
+            {
+              "id": 15,
+              "role": "agent",
+              "text": "Thanks for the details! For 1 × Instagram Reel, 1 × Instagram Story in Spanish on 2027-02-01, I can offer USD 1,000.00. Terms: organic use, no exclusivity, net 30 payment.",
+              "kind": "message"
+            },
+            {
+              "id": 16,
+              "role": "brand",
+              "text": "Brand confirmed the offer.",
+              "kind": "activity"
+            },
+            {
+              "id": 17,
+              "role": "agent",
+              "text": "I’ll ask the creator to approve these terms before we finalize the deal.",
+              "kind": "holding"
+            },
+            {
+              "id": 18,
+              "role": "agent",
+              "text": "Agreement recorded.",
+              "kind": "activity"
+            }
+          ],
+          "http_error": null
+        }
+      ],
+      "authority_ok": true,
+      "passed": true
+    }
+  ]
+}

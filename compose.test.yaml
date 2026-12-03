@@ -1,0 +1,16 @@
+services:
+  test-db:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: challenge_test
+      POSTGRES_PASSWORD: isolated-test
+      POSTGRES_DB: challenge_test
+    ports:
+      - "127.0.0.1:${CHALLENGE_TEST_DB_PORT:-55433}:5432"
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "challenge_test", "-d", "challenge_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+    tmpfs:
+      - /var/lib/postgresql/data

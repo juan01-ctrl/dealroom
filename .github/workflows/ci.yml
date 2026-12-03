@@ -87,6 +87,48 @@ jobs:
             if [ -f "$log" ]; then tail -n 80 "$log"; fi
           done
 
+  challenge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    services:
+      test-db:
+        image: postgres:17
+        env:
+          POSTGRES_USER: challenge_test
+          POSTGRES_PASSWORD: isolated-test
+          POSTGRES_DB: challenge_test
+        ports: ["55433:5432"]
+        options: --health-cmd "pg_isready -U challenge_test -d challenge_test" --health-interval 3s --health-timeout 5s --health-retries 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        with:
+          version: "0.10.12"
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: frontend/challenge/package-lock.json
+      - run: uv sync --locked --python 3.12
+        working-directory: backend
+      - name: Verify deterministic challenge behavior without provider access
+        working-directory: backend
+        env:
+          CHALLENGE_TEST_DATABASE_URL: postgresql://challenge_test:isolated-test@127.0.0.1:55433/challenge_test
+          HTTP_PROXY: http://127.0.0.1:1
+          HTTPS_PROXY: http://127.0.0.1:1
+          ALL_PROXY: http://127.0.0.1:1
+          NO_PROXY: localhost,127.0.0.1
+        run: env -u ANTHROPIC_API_KEY uv run --locked pytest -q tests/test_challenge_*.py
+      - run: npm ci
+        working-directory: frontend/challenge
+      - run: npx playwright install --with-deps chromium
+        working-directory: frontend/challenge
+      - run: npm test && npm run test:e2e
+        working-directory: frontend/challenge
+
   advisories:
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -110,6 +152,10 @@ jobs:
       - name: Audit locked npm dependencies
         run: npm audit --audit-level=high
         working-directory: frontend
+        if: ${{ !cancelled() }}
+      - name: Audit locked challenge frontend dependencies
+        run: npm audit --audit-level=high
+        working-directory: frontend/challenge
         if: ${{ !cancelled() }}
 
   container-and-restore:

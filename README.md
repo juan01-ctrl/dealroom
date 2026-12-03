@@ -1,10 +1,69 @@
 # Dealroom
 
-Dealroom is a standalone AI negotiation sandbox for creator brand deals. It extracts terms from simulated brand emails, applies versioned creator policies, drafts a response, and delivers it to a simulated inbox after the creator approves the exact draft version.
+Dealroom is a local AI negotiation sandbox for creator brand deals. The challenge app qualifies inbound chats, prices the stated terms under a creator’s policy, and records agreements after exact brand confirmation and any required creator approval.
 
-Watch the sample negotiation or see how Next.js, FastAPI, PostgreSQL, and the LangGraph workers fit together. [Demo walkthrough](docs/dealroom-walkthrough.mp4) · [Mermaid architecture diagram](docs/architecture.md)
+[Challenge walkthrough rehearsal](docs/challenge-walkthrough.mp4) · [Design decisions](DECISIONS.md) · [Model comparison](docs/challenge-evals/README.md)
 
-## Run locally
+## Run the challenge chat
+
+```sh
+docker compose up
+```
+
+Open [Dealroom at localhost:3000](http://localhost:3000). Select a creator, enter a brand name, and send a short outreach. Docker Compose is the only prerequisite for the app. The first startup downloads Qwen3 4B and may take a few minutes. Startup checks its digest against the evaluated model. Later starts reuse the model and the database volumes. The default uses your CPU and requires no API key. The challenge chat qualifies inquiries, prices supported packages and updates the live deal sheet. The creator inbox ranks actionable offers and separates clear spam.
+
+To try approval, choose Tomás in the brand view and send a request for one dedicated YouTube video in Spanish. Include an ISO publication date at least a week away, a product such as headphones, a USD budget, organic-only use, no exclusivity and net payment days. Switch to Tomás to review the exact offer, reject it or give private guidance such as `Offer USD 8500`. The brand chat receives the result when the worker processes the decision.
+
+To try a live counter, send Lucía a fitness apparel inquiry for one Instagram Reel in Spanish on a future date, with a USD 800 budget, organic use, no exclusivity and net 30. Then add 31 days of worldwide paid usage. The deal sheet should show USD 1,920 and a separate USD 720 usage fee. To try a budget trade in a new chat, offer USD 2,000 for the same Reel with 61 days of worldwide paid usage. The deal sheet shows the USD 2,280 full package and a 60-day alternative at USD 2,000. Ask for 60 days in chat to get the revised offer.
+
+To close a deal, use **Confirm terms** on a current offer or **Send firm offer** when the brand package is complete. In-policy confirmations are recorded immediately. A deal outside the creator’s policy waits for a separate closing approval. Once closed, use **Request amendment** to propose changed terms in a linked conversation. The original agreement stays available alongside the current revision.
+
+In chat, specify whether a deliverable is being added, removed, or replaced. When a creator's counter differs from the original brief, say which package you want to change. If the deal sheet shows an alternative, **Request this scope** asks for a new quote on that package. Review the updated terms and use **Confirm terms** to proceed.
+
+In **Guidance**, a creator can enter an exact instruction such as “Offer them 1,000 if they add a Story.” Review the new package in the decision queue if it needs approval. The brand sees the approved fee and deliverables together.
+
+In the creator workspace, use **Settings** to edit rates, rules and quote voice. A saved policy gets its own version. **Outcomes** counts the current agreement in each amendment chain. Open **Compare scope and price** beside a quote or agreement to see what the first brand budget covered. The weighted ratio uses deals with matching, fully evidenced scope. **Activity** links to recent negotiation events.
+
+### Switch models
+
+From the repository root, create `.env` from [the example](.env.example) if you are setting up the project for the first time. Set `MODEL_PROVIDER=claude` and add your Anthropic API key to the `ANTHROPIC_API_KEY` entry in that local file. Run `docker compose up -d` to apply the new configuration. To return to Qwen3, set `MODEL_PROVIDER=local` and rerun the same command. [The readiness endpoint](http://localhost:3000/api/ready) displays the selected provider.
+
+Use a future ISO publication date at least two weeks away for examples. The app accepts publication dates up to 730 days ahead. The seeded exclusivity cases use fixed end dates documented in the [release rehearsal](docs/challenge-release.md).
+
+### Compare the configured models
+
+The opt-in challenge evaluation runs synthetic cases through the API, production graph and PostgreSQL checkpoints. It uses an isolated schema in the challenge test database. Qwen3 runs locally. Claude sends the synthetic outreach to Anthropic from the configured worker.
+
+With the challenge stack built from this checkout, run:
+
+```sh
+docker compose -f compose.yaml -f compose.test.yaml up -d --wait test-db
+
+docker compose exec -T \
+  -e CHALLENGE_EVAL_DATABASE_URL=postgresql://challenge_test:isolated-test@test-db:5432/challenge_test \
+  worker python -m evals.challenge --provider local > challenge-local.json
+```
+
+Repeat with `--provider claude` for the configured Claude worker. Give both runs the same `--anchor-date YYYY-MM-DD` to render identical publication dates. The reservation case uses Lucía’s seeded January 2027 reservation. Use the recorded anchor to reproduce the transcripts and run while their publication dates are still eligible under the seeded policy. Review the [B6 comparison and results](docs/challenge-evals/README.md).
+
+### Verify the challenge chat
+
+The development tests use Node.js 22 or later, Python 3.12 and uv. Run the isolated PostgreSQL test service from the repository root.
+
+```sh
+docker compose -f compose.yaml -f compose.test.yaml up -d --wait test-db
+cd backend
+CHALLENGE_TEST_DATABASE_URL=postgresql://challenge_test:isolated-test@127.0.0.1:55433/challenge_test \
+  uv run --locked pytest tests/test_challenge_chat.py tests/test_challenge_models.py tests/test_challenge_approval.py \
+  tests/test_challenge_pricing.py tests/test_challenge_qualification.py tests/test_challenge_counter.py \
+  tests/test_challenge_close.py tests/test_challenge_creator.py -q
+```
+
+From `frontend/challenge`, run `npm ci`, `npm test` and `npm run build`. For the browser suite, run `npx playwright install chromium` and `npm run test:e2e`. Adapter and browser tests use synthetic responses.
+
+## Run the simulated mail workspace locally
+
+The mail workspace extracts terms from simulated brand emails and delivers a draft to a simulated inbox after exact creator approval. [Mail walkthrough](docs/dealroom-walkthrough.mp4) · [Mail architecture](docs/architecture.md)
 
 You need Docker Compose, Node.js 22, Python 3.12, and uv. The quickstart uses the scripted model and needs no API key. Start each terminal block from the repository root.
 

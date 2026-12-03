@@ -1,0 +1,38 @@
+[
+  {
+    "id": "lucia",
+    "name": "Lucía Ferraro",
+    "voice": "Warm, upbeat, short messages and the occasional emoji.",
+    "handle": "@lu.moves",
+    "vertical": "Fitness & wellness",
+    "audience": {"Instagram": 180000, "TikTok": 240000},
+    "content_languages": ["es", "en"],
+    "currency": "USD",
+    "rates": {"instagram_reel": ["1200.00", "950.00"], "stories_set_of_three": ["450.00", "350.00"], "tiktok_video": ["1000.00", "800.00"]},
+    "paid_usage": {"percentage": 30, "maximum_days": 90},
+    "exclusivity": {"percentage": 25, "maximum_days": 60},
+    "bundle": {"minimum_units": 3, "maximum_discount_percentage": 10},
+    "maximum_net_days": 30,
+    "blocked_categories": ["alcohol", "betting", "fast_food", "weight_loss_supplements"],
+    "needs_approval": ["dietary_supplement", "product_only"],
+    "active_deal": {"brand": "Hidra", "category": "sports_drinks", "end_date": "2027-01-15"}
+  },
+  {
+    "id": "tomas",
+    "name": "Tomás Ibarra",
+    "voice": "Direct and professional, dry humor, no emojis.",
+    "handle": "TechConTomi",
+    "vertical": "Tech & gaming",
+    "audience": {"YouTube": 420000, "Twitch": 35000},
+    "content_languages": ["es"],
+    "currency": "USD",
+    "rates": {"youtube_integration": ["3500.00", "2800.00"], "youtube_dedicated_video": ["9000.00", "7500.00"], "youtube_short": ["900.00", "700.00"], "twitch_mention": ["600.00", "450.00"]},
+    "paid_usage": {"percentage": 20, "maximum_days": 180},
+    "exclusivity": {"percentage": 30, "maximum_days": 90},
+    "maximum_net_days": 45,
+    "blocked_categories": ["crypto_trading", "betting_casinos", "payday_loans"],
+    "needs_approval": ["youtube_dedicated_video", "short_lead_time", "english_content"],
+    "minimum_lead_days": 7,
+    "active_deal": {"brand": "NovaGear", "category": "gaming_peripherals", "end_date": "2026-12-31"}
+  }
+]
